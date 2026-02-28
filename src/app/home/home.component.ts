@@ -472,12 +472,14 @@ filterProductwithPriceRunningItem(ProductId:string,SubQuantityTypeName:string)
   }
 
   getproductbycategory(_id: any): void {
-   
-    if (this.ordermode) {
-      console.log(_id);
-     
-      this.loadproductpricename(_id);
+    // Allow menu selection even when order mode is not yet set.
+    // If no order mode is chosen, default to 'Pick Up' so items can still be added.
+    if (!this.ordermode) {
+      this.ordermode = 'Pick Up';
     }
+
+    console.log(_id);
+    this.loadproductpricename(_id);
   }
 
   removerunningOrderKOT(): void {
@@ -1085,9 +1087,14 @@ console.log(FilteredRunningItemData);
       const sub = this.Productnamedata$.subscribe(Productnamedata => {
        // //alert("finally");
         if (!Productnamedata) return;
-        if(_id=="999")
-        {
+        // Special id for top-selling items
+        if (_id === '999') {
           this.loadProductByTopSelling();
+          return;
+        }
+        // "All" menu: show all products regardless of category
+        if (!_id || _id === 'all' || _id === 'ALL') {
+          this.initializeAllProducts(Productnamedata);
           return;
         }
         console.log(Productnamedata);
@@ -1105,6 +1112,14 @@ console.log(FilteredRunningItemData);
         if (HomeEnvironment.VegType$.value === prod.veg_nonveg.toString() || HomeEnvironment.VegType$.value == "") {
           this.initilalizvegTypeFinal(prod);
         }
+      }
+    }
+  }
+  // Initialize menu with all products (no category filter), keeping veg/non-veg filter.
+  initializeAllProducts(Productnamedata: any) {
+    for (const prod of Productnamedata) {
+      if (HomeEnvironment.VegType$.value === prod.veg_nonveg.toString() || HomeEnvironment.VegType$.value == "") {
+        this.initilalizvegTypeFinal(prod);
       }
     }
   }

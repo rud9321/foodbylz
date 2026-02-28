@@ -12,10 +12,9 @@ import { DineComponent } from './dine/dine/dine.component';
 import { TablesComponent } from './dine/tables/tables.component';
 import { HomeComponent } from './home/home.component';
 import { AddOnProductComponent } from './manage/add-on-product/add-on-product.component';
-import { CompanyloginComponent } from './company/companyAuth/companylogin/companylogin.component';
-import { AdminComponent } from './company/companyAuth/admin/admin.component';
-import { EmployeeComponent } from './company/employee/employee.component';
 import { DiscountComponent } from './discount/discount/discount.component';
+import { SeedComponent } from './seed/seed.component';
+import { OrdersComponent } from './dashboard/orders/orders.component';
 const routes: Routes = [
   {path:'category',component:CategoryformComponent},
   {path:'Quantitytype',component:CategorytypeformComponent},
@@ -30,10 +29,10 @@ const routes: Routes = [
   {path:'chair',component:ChairComponent},
   {path:'tables',component:TablesComponent},
   {path:'AddOn',component:AddOnProductComponent},
-  { path: 'companylogin', component: CompanyloginComponent },
-  { path: 'admin', component: AdminComponent },
-  { path: 'employeelogin', component: EmployeeComponent },
   { path: 'discount', component: DiscountComponent },
+  { path: 'orders', component: OrdersComponent },
+  // Public seed page (no login required)
+  { path: 'seed', component: SeedComponent },
 ];
 
 @NgModule({

@@ -4,7 +4,6 @@ import { CompanyprofileComponent } from './companyprofile/companyprofile.compone
 import { EmployeeComponent } from './employee/employee.component';
 import { RouterModule, Routes } from '@angular/router';
 import { AgGridAngular } from 'ag-grid-angular';
-import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PopupmodelComponent } from '../popupmodel/popupmodel.component';
 import { PopupCrudComponent } from 'popup-crud';
@@ -29,7 +28,7 @@ const routes: Routes = [
     EmployeeloginComponent,
     AdminComponent,],
   imports: [
-     CommonModule, AgGridAngular, BrowserModule, ReactiveFormsModule, RouterModule.forRoot(routes),
+     CommonModule, AgGridAngular, ReactiveFormsModule, RouterModule.forChild(routes),
         FormsModule,PopupmodelComponent,
         PopupCrudComponent,GridTableModule
   ],

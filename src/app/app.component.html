@@ -1,15 +1,14 @@
+<ng-container *ngIf="isSeedRoute">
+  <router-outlet></router-outlet>
+</ng-container>
+
+<ng-container *ngIf="!isSeedRoute">
 <!--
   Refactored app component layout.
   Dynamic page rendering via *ngIf
 -->
 
-<!-- NAVBAR always visible -->
- 
- <ng-container *ngIf="MenuName === 'companylogin'">
-  <div>
-    <app-companylogin (redirectToTables)="receiveNotification($event)"></app-companylogin>
-  </div>
-</ng-container>
+<!-- NAVBAR always visible (no login screen) -->
 <app-navbar (notifyManage)="receiveNotification($event)"></app-navbar>
 
 <!-- MANAGE SECTION -->
@@ -91,5 +90,6 @@
       (clearPickupOrder)="clearPickupOrders($event)"
     ></app-tables>
   </div>
+ </ng-container>
 </ng-container>
  <!-- [runningItemsKOT$]="runningItems$" -->

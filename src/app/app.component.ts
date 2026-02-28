@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { TablesComponent } from './dine/tables/tables.component';
 import { ManageService } from './core/Services/manage.service';
 import { InvoiceService } from './core/Services/invoice.service';
@@ -15,8 +15,8 @@ export class AppComponent implements OnInit {
 
   @ViewChild(TablesComponent) table!: TablesComponent;
 
-  //MenuName = 'home';
-  MenuName = 'companylogin';
+  MenuName = 'home';
+  isSeedRoute = false;
   invoiceid = '';
   TokenNumber = 0;
   pickup = '';
@@ -50,10 +50,19 @@ export class AppComponent implements OnInit {
   ngOnInit(): void {
     //localStorage.clear();
 
-    // Clear localStorage on app initialization
-   
-      // Remove all items from localStorage
-      
+    // Detect seed route so we can bypass the main shell.
+    this.isSeedRoute = this.router.url.startsWith('/seed');
+    this.router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        this.isSeedRoute = event.urlAfterRedirects.startsWith('/seed');
+      }
+    });
+
+    // Default experience: go straight to Home (no login screen).
+    if (!this.isSeedRoute) {
+      this.MenuName = 'home';
+      this.initializeManageforHome();
+    }
     }
 
   updateinvoiceidValue(newValue: any): Promise<void> {
